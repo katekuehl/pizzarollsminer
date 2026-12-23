@@ -1,6 +1,6 @@
 # Pizza Rolls Miner
 
-A 2016 experiment to map everywhere in the US that sells pizza rolls.
+A 2016 experiment to find everywhere in the US that sells pizza rolls.
 
 ## Status
 
@@ -13,9 +13,8 @@ The code is kept as an early Python project, not as something to run.
 1. Go through a list of US ZIP codes.
 2. Ask the product finder for up to 50 stores within 20 miles of each one.
 3. Read the store names and addresses from the page that comes back.
-4. Remove duplicates and put the stores on a map.
 
-Steps 1 and 2 were partly written. Steps 3 and 4 weren't started, apart from a basic HTML parser that prints every tag it finds.
+Steps 1 and 2 were partly written. Step 3 wasn't started, apart from a basic HTML parser that prints every tag it finds.
 
 ## Code
 
