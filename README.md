@@ -1,35 +1,25 @@
-# pizzarollsminer #
-	KateKuehl
-	Code to Figure Out Everywhere in the US where you can get Pizza Rolls
+# Pizza Rolls Miner
 
-Warnings: 
-	- This code is currently under construction. I don't guarantee the soundness of the data nor do I take responsibilty for frustration (yet). 
-	- This code involves mining for data. I do not take responsibility for any agreements, terms, conditions or laws you break while using this code. All this code is theoretical, as such I have not used it to mine data. If you abuse the code, there is a strong possibility of your IP getting banned. Go at your own risk.  
+A 2016 experiment to map everywhere in the US that sells pizza rolls.
 
+## Status
 
-Note: These instructions are for Windows 10 - you'll likely have to adjust them if you are using a different Operating System
+Unfinished, and it can't work any more. The script asked General Mills' online product finder which stores near a ZIP code had pizza rolls in stock. It got as far as sending requests, but never pulled the stores out of the replies. That product finder has since been taken down.
 
-To start:
-- Make sure you have Python3 Installed - https://www.python.org/downloads/
-- Update pip to the latest version by typing the following into the commandline
-	- python -m pip install -U pip setuptools
-- Type the following command into command line to get my version of the python zipcode module
-	- git clone https://github.com/katekuehl/zipcode
+The code is kept as an early Python project, not as something to run.
 
-Using Pycharm:
-- I recommend using the Pycharm IDE (https://www.jetbrains.com/pycharm/) but it's certianly not necessary
-	- In Pycharm you might need to import the requests, sqlite3 and halversine modules (https://www.jetbrains.com/help/pycharm/2016.1/installing-uninstalling-and-upgrading-packages.html)
-- On Pycharm go to File -> Open.. then find and click on the zipcode file then press "OK". On the "Open Project" window choose "Open in current window" and "Add to currently opened projects" then press "OK".
+## The idea
 
+1. Go through a list of US ZIP codes.
+2. Ask the product finder for up to 50 stores within 20 miles of each one.
+3. Read the store names and addresses from the page that comes back.
+4. Remove duplicates and put the stores on a map.
 
-If you don't use Pycharm:
-- Import the necessary modules by typing 
-	- pip install requests
-	- pip install sqlite3
-	- pip install haversine
-- Add zipcode as a local module by typing these Python commands (you can type python before them while using the command line)
-	- import sys
-	- sys.path.append("/path/to/your/zipcode/directory")
-	- import zipcode
+Steps 1 and 2 were partly written. Steps 3 and 4 weren't started, apart from a basic HTML parser that prints every tag it finds.
 
-Now you can run __init__.py and access the functions within the code!
+## Code
+
+Everything is in `init.py` (Python 3 and [Requests](https://requests.readthedocs.io)):
+
+- `set_data(zip)`: the form fields for one ZIP code search
+- `MyHTMLParser`: prints the tags and text in the reply
