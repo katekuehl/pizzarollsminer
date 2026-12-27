@@ -22,3 +22,13 @@ Everything is in `init.py` (Python 3 and [Requests](https://requests.readthedocs
 
 - `set_data(zip)`: the form fields for one ZIP code search
 - `MyHTMLParser`: prints the tags and text in the reply
+
+## License
+
+The [MIT license](LICENSE) covers only the code Kate Kuehl wrote. It doesn't cover things that belong to others:
+
+- General Mills' names, products and trademarks, including its pizza rolls
+- The form data in `init.py` that was copied from General Mills' product finder
+- Any maps, store lists or ZIP code data used with this code
+
+This project isn't connected to or endorsed by General Mills.
